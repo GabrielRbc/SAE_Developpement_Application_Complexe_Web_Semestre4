@@ -1,0 +1,18 @@
+{
+  "autoload": {
+    "psr-4": {
+      "yasmf\\": "application/yasmf",
+      "application\\": "application/",
+      "controllers\\": "application/yasmf/controllers/",
+      "services\\": "application/yasmf/services/"
+    }
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^12.5",
+    "ext-pdo": "*"
+  },
+  "scripts": {
+    "test": "phpunit"
+  }
+}

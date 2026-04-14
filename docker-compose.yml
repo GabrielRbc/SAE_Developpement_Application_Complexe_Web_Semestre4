@@ -1,0 +1,34 @@
+services:
+
+  SAE_S4_WEB:
+    image: webdevops/php-apache-dev:8.4-alpine
+    container_name: SAE_S4_WEB
+    working_dir: /app/
+    ports:
+      - "8081:80"
+    volumes:
+      - ./:/app/
+    depends_on:
+      - gestion_associations
+    environment:
+      DB_HOST: gestion_associations
+      DB_NAME: gestion_associations
+      DB_USER: root
+      DB_PASS: root
+
+  gestion_associations:
+    image: mysql:8
+    container_name: gestion_associations
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: gestion_associations
+    ports:
+      - "3307:3306"
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  mysql_data:

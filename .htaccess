@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Redirige la racine vers /application/
+RewriteRule ^$ application/ [L]
+
+# Si le fichier ou dossier n'existe pas
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# On redirige vers /application
+RewriteRule ^(.*)$ application/$1 [L,QSA]

@@ -1,0 +1,14 @@
+RewriteEngine On
+
+# Base du projet (important si ton API est dans un sous dossier)
+RewriteBase /SAE_S4_WEB/APIFiles/API/
+
+# Si le fichier ou dossier existe, on ne redirige pas
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Redirection vers index.php
+RewriteRule ^([a-zA-Z0-9_-]+)/?$ index.php?demande=$1 [QSA,L]
+
+# Route avec paramètres
+RewriteRule ^([a-zA-Z0-9_-]+)/(.+)$ index.php?demande=$1/$2 [QSA,L]

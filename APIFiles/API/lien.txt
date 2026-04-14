@@ -1,0 +1,54 @@
+POST - http://localhost/SAE_S4_WEB/APIFiles/API/login
+
+Body - Json :
+
+{
+ "identifiant":"admin",
+ "password":"admin"
+}
+
+-----------------------------------------------------------------------------------------
+
+GET - http://localhost/SAE_S4_WEB/APIFiles/API/information
+
+Header :
+
+apikey b6be5f519c6474fa12873cf73b8ebe72e3dcdd6ed0a09b908bb9c51adf6b521e
+
+-----------------------------------------------------------------------------------------
+
+GET - http://localhost/SAE_S4_WEB/APIFiles/API/typeDemandes
+
+Header :
+
+apikey b6be5f519c6474fa12873cf73b8ebe72e3dcdd6ed0a09b908bb9c51adf6b521e
+
+-----------------------------------------------------------------------------------------
+
+GET - http://localhost/SAE_S4_WEB/APIFiles/API/mesDemandes
+
+Header :
+
+apikey b6be5f519c6474fa12873cf73b8ebe72e3dcdd6ed0a09b908bb9c51adf6b521e
+
+-----------------------------------------------------------------------------------------
+
+GET - http://localhost/SAE_S4_WEB/APIFiles/API/maDemande
+
+Header :
+
+apikey b6be5f519c6474fa12873cf73b8ebe72e3dcdd6ed0a09b908bb9c51adf6b521e
+id_demande 1
+
+-----------------------------------------------------------------------------------------
+
+POST - http://localhost/SAE_S4_WEB/APIFiles/API/setDemande
+
+Body - Json :
+
+{
+ "apikey":"b6be5f519c6474fa12873cf73b8ebe72e3dcdd6ed0a09b908bb9c51adf6b521e",
+ "nom":"Test",
+ "contenu":"Je test mon API",
+ "id_type":"5"
+}
